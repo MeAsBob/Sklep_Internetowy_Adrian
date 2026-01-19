@@ -1,0 +1,12 @@
+﻿@page "{id:int}"
+@model Sklep_Internetowy_Adrian.Pages.Admin.Products.DeleteModel
+
+<h1>Usuń produkt</h1>
+
+<p>Czy na pewno chcesz usunąć: <strong>@Model.Product.Name</strong> ?</p>
+
+<form method="post">
+    <input type="hidden" asp-for="Product.Id" />
+    <button type="submit" class="btn btn-danger">Usuń</button>
+    <a asp-page="Index" class="btn btn-secondary">Anuluj</a>
+</form>

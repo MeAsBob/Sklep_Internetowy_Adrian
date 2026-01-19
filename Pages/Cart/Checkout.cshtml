@@ -1,0 +1,58 @@
+﻿@page
+@model Sklep_Internetowy_Adrian.Pages.Cart.CheckoutModel
+
+<h1>Zamówienie</h1>
+
+@if (Model.Items.Count == 0)
+{
+    <p>Koszyk jest pusty.</p>
+    <a asp-page="/Products/Index">Wróć do produktów</a>
+}
+else
+{
+    <h4>Podsumowanie</h4>
+    <ul>
+        @foreach (var i in Model.Items)
+        {
+            <li>@i.Name — @i.Quantity x @i.Price = @(i.Quantity* i.Price)</li>
+        }
+    </ul>
+    <p><strong>Razem: @Model.Total</strong></p>
+
+    <hr />
+    <form method="post">
+        @if (!User.Identity?.IsAuthenticated ?? true)
+        {
+            <div class="mb-3">
+                <label asp-for="Order.CustomerName" class="form-label"></label>
+                <input asp-for="Order.CustomerName" class="form-control" />
+                <span asp-validation-for="Order.CustomerName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Order.Email" class="form-label"></label>
+                <input asp-for="Order.Email" class="form-control" />
+                <span asp-validation-for="Order.Email" class="text-danger"></span>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted mb-3">
+                Zalogowano jako: <strong>@User.Identity?.Name</strong>
+            </p>
+        }
+        <div class="mb-3">
+            <label asp-for="Order.Address" class="form-label"></label>
+            <input asp-for="Order.Address" class="form-control" />
+            <span asp-validation-for="Order.Address" class="text-danger"></span>
+        </div>
+
+        <button class="btn btn-success" type="submit">Złóż zamówienie</button>
+        <a class="btn btn-secondary" asp-page="/Cart/Index">Wróć do koszyka</a>
+    </form>
+
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

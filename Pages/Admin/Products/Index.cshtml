@@ -1,0 +1,33 @@
+﻿@page
+@model Sklep_Internetowy_Adrian.Pages.Admin.Products.IndexModel
+
+<h1>Produkty</h1>
+
+<p><a asp-page="Create">Dodaj produkt</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nazwa</th>
+            <th>Kategoria</th>
+            <th>Cena</th>
+            <th>Stan</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model.Products)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Category?.Name</td>
+                <td>@p.Price</td>
+                <td>@p.Stock</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@p.Id">Edytuj</a> |
+                    <a asp-page="Delete" asp-route-id="@p.Id">Usuń</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,44 @@
+﻿@page
+@model Sklep_Internetowy_Adrian.Pages.Products.IndexModel
+
+<h1>Produkty</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input class="form-control" type="text" name="q" value="@Model.Q" placeholder="Szukaj po nazwie..." />
+    </div>
+
+    <div class="col-md-4">
+        <select class="form-select" name="categoryId" asp-items="Model.CategoryOptions">
+            <option value="">Wszystkie kategorie</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">Filtruj</button>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nazwa</th>
+            <th>Kategoria</th>
+            <th>Cena</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model.Products)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Category?.Name</td>
+                <td>@p.Price</td>
+                <td>
+                    <a asp-page="Details" asp-route-id="@p.Id">Szczegóły</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

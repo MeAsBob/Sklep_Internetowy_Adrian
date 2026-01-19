@@ -1,0 +1,27 @@
+﻿@page "{id:int}"
+@model Sklep_Internetowy_Adrian.Pages.Products.DetailsModel
+
+<h1>@Model.Product.Name</h1>
+
+<p><strong>Kategoria:</strong> @Model.Product.Category?.Name</p>
+<p><strong>Cena:</strong> @Model.Product.Price</p>
+<p><strong>Stan:</strong> @Model.Product.Stock</p>
+
+@if (!string.IsNullOrWhiteSpace(Model.Product.Description))
+{
+    <p><strong>Opis:</strong></p>
+    <p>@Model.Product.Description</p>
+}
+
+<p>
+    <a asp-page="Index">Wróć do listy</a>
+</p>
+<form method="post" class="d-flex gap-2 align-items-end">
+    <div>
+        <label class="form-label" for="qty">Ilość</label>
+        <input id="qty" name="quantity" type="number" value="1" min="1" max="@Model.Product.Stock" class="form-control" style="max-width:120px;" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Dodaj do koszyka</button>
+    <a class="btn btn-outline-secondary" asp-page="/Cart/Index">Koszyk</a>
+</form>
